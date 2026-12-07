@@ -223,6 +223,7 @@ const $=s=>document.querySelector(s);
 const H=cp=>String.fromCodePoint(cp);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm=s=>String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+const hc=s=>{let x=5381;for(const c of s)x=((x*33)^c.charCodeAt(0))>>>0;return x};
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 
 /* ---------- Hiéroglyphes (tableau simplifié) ---------- */
@@ -488,7 +489,7 @@ function profPanel(){
  $('#pClose').onclick=closeModal;
 }
 $('#bProf').onclick=()=>{modal(`<h3>Espace professeur</h3><p>Code d'accès :</p><div class="lock" style="justify-content:center"><input id="pCode" type="password" autocomplete="off" aria-label="Code professeur" style="max-width:220px"><button class="btn" id="pOk">Valider</button></div><p class="msg bad" id="pMsg"></p><div class="acts"><button class="btn ghost" id="pX">Annuler</button></div>`);
- const ok=()=>{if(norm($('#pCode').value)==='NDL')profPanel();else $('#pMsg').textContent='Code incorrect.'};$('#pOk').onclick=ok;$('#pCode').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();ok()}};$('#pX').onclick=closeModal};
+ const ok=()=>{if(hc(norm($('#pCode').value))===1593742791)profPanel();else $('#pMsg').textContent='Code incorrect.'};$('#pOk').onclick=ok;$('#pCode').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();ok()}};$('#pX').onclick=closeModal};
 $('#bMap').onclick=()=>{if(S.exit)victory();else toMap()};
 $('#bSnd').onclick=()=>{snd=!snd;$('#bSnd').textContent='Son : '+(snd?'oui':'non')};
 $('#bAgain').onclick=()=>{try{localStorage.removeItem(KEY)}catch(e){}S=fresh();ui={};runStart=null;startScreen()};
